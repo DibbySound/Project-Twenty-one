@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Twenty-One Alpha</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section class="mode-screen" id="modeScreen" aria-label="Game mode selection">
+    <div class="mode-panel" id="mainMenuPanel">
+      <h1>Twenty-One Alpha</h1>
+      <p>Select a mode</p>
+      <div class="mode-actions">
+        <button id="localModeBtn" type="button">Local Test Mode</button>
+        <button id="botModeBtn" type="button">Play vs Bot</button>
+        <button id="rulesBtn" type="button">Rules</button>
+      </div>
+    </div>
+
+    <div class="mode-panel rules-panel hidden" id="rulesPanel">
+      <span class="label" id="rulesPageLabel">Page 1 / 6</span>
+      <h1 id="rulesTitle">Welcome to Twenty-One</h1>
+      <div class="rules-content" id="rulesContent"></div>
+      <div class="rules-nav">
+        <button id="rulesPrevBtn" type="button">← Previous</button>
+        <button id="rulesNextBtn" type="button">Next →</button>
+        <button id="rulesBackBtn" type="button">Back</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="app hidden" id="gameApp">
+    <header class="topbar">
+      <div>
+        <h1>Twenty-One Alpha</h1>
+        <p id="roundStatus">Round 1</p>
+      </div>
+      <button id="newMatchBtn" type="button">Mode Select</button>
+    </header>
+
+    <section class="match-strip" aria-label="Match information">
+      <div>
+        <span class="label">Turn</span>
+        <strong id="turnLabel">Player 1</strong>
+      </div>
+      <div>
+        <span class="label">Debt</span>
+        <strong id="debtLabel">1</strong>
+      </div>
+      <div>
+        <span class="label">Limit</span>
+        <strong id="limitLabel">21</strong>
+      </div>
+      <div>
+        <span class="label">Active Trumps</span>
+        <strong id="activeEffectsLabel">None</strong>
+      </div>
+    </section>
+
+    <section class="board" id="board" aria-label="Game board"></section>
+
+    <section class="controls" aria-label="Turn actions">
+      <button id="drawBtn" type="button">Draw Card</button>
+      <button id="passBtn" type="button">Pass Turn</button>
+      <button id="endRoundBtn" type="button">End Round</button>
+    </section>
+
+    <section class="log-panel" aria-label="Game log">
+      <h2>Log</h2>
+      <ol id="log"></ol>
+    </section>
+
+    <div class="round-overlay" id="roundOverlay" aria-live="polite" aria-hidden="true">
+      <div class="round-result">
+        <h2 id="roundOverlayTitle"></h2>
+        <div id="roundOverlayDetails"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
